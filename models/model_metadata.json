@@ -1,0 +1,193 @@
+{
+  "proyecto": "AgroVision Altiplano",
+  "institucion": "Universidad Nacional del Altiplano — Puno (UNA-Puno) · E.P. Ingeniería de Sistemas",
+  "curso": "Aprendizaje Profundo",
+  "autor": "Carlos Javier Rosales Arocutipa",
+  "dataset": {
+    "nombre": "Project-AgML/potato_leaf_disease_classification",
+    "total_imagenes": 3076,
+    "train": 2153,
+    "val": 461,
+    "test": 462,
+    "num_clases": 7,
+    "clases": [
+      "Bacteria",
+      "Fungi",
+      "Healthy",
+      "Nematode",
+      "Pest",
+      "Phytopthora",
+      "Virus"
+    ],
+    "distribucion_total": {
+      "Bacteria": 569,
+      "Fungi": 748,
+      "Healthy": 201,
+      "Nematode": 68,
+      "Pest": 611,
+      "Phytopthora": 347,
+      "Virus": 532
+    }
+  },
+  "entrenamiento": {
+    "seed": 42,
+    "epochs": 10,
+    "batch_size": 32,
+    "img_size": 224,
+    "dispositivo": "cuda",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "imagenet_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "imagenet_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "comparativa": {
+    "ResNet-50 (CNN)": {
+      "Parámetros (M)": 23.5224,
+      "Accuracy Test": 0.8983,
+      "Macro-F1 Test": 0.8946,
+      "Weighted-F1 Test": 0.899,
+      "Precision Macro": 0.8953,
+      "Recall Macro": 0.8963,
+      "ROC-AUC Macro": 0.9871,
+      "Tiempo Entren. (s)": 383.4639,
+      "Latencia GPU (ms)": 12.3491,
+      "Latencia CPU (ms)": 54.5782
+    },
+    "ViT-B/16 (Transformer)": {
+      "Parámetros (M)": 85.804,
+      "Accuracy Test": 0.9113,
+      "Macro-F1 Test": 0.9104,
+      "Weighted-F1 Test": 0.9114,
+      "Precision Macro": 0.9065,
+      "Recall Macro": 0.9151,
+      "ROC-AUC Macro": 0.9926,
+      "Tiempo Entren. (s)": 631.7199,
+      "Latencia GPU (ms)": 13.717,
+      "Latencia CPU (ms)": 130.0033
+    }
+  },
+  "f1_por_clase": {
+    "ResNet-50": {
+      "Bacteria": 0.9825,
+      "Fungi": 0.8696,
+      "Healthy": 0.8254,
+      "Nematode": 0.9,
+      "Pest": 0.8617,
+      "Phytopthora": 0.9038,
+      "Virus": 0.9189
+    },
+    "ViT-B/16": {
+      "Bacteria": 0.9822,
+      "Fungi": 0.87,
+      "Healthy": 0.8889,
+      "Nematode": 0.9,
+      "Pest": 0.8877,
+      "Phytopthora": 0.9143,
+      "Virus": 0.9299
+    }
+  },
+  "onnx_int8": {
+    "archivo": "agrovision_vit_int8.onnx",
+    "size_fp32_mb": 327.64,
+    "size_int8_mb": 84.81,
+    "compresion": 3.86,
+    "diff_fp32_logits": 3.3974647521972656e-06,
+    "diff_fp32_attn": 5.27501106262207e-06,
+    "test_acc": 0.9091,
+    "test_macro_f1": 0.907,
+    "latencia_cpu_1img_ms": 80.2
+  },
+  "agro_info": {
+    "Bacteria": {
+      "nombre_es": "Enfermedad Bacteriana",
+      "agente": "Ralstonia solanacearum / Erwinia spp.",
+      "severidad": "ALTA",
+      "color_hex": "#D97706",
+      "sintomas": "Marchitez súbita, manchas acuosas oscuras y amarillamiento progresivo de los bordes foliares.",
+      "recomendaciones": [
+        "Erradicar y retirar plantas severamente infectadas fuera de la parcela para evitar contagio por suelo o riego.",
+        "Desinfectar herramientas de corte y labranza con solución de hipoclorito de sodio al 2 %.",
+        "Aplicar rotación de cultivos (con avena, cebada o quinua) por al menos 3 campañas y usar semilla certificada libre de patógenos."
+      ]
+    },
+    "Fungi": {
+      "nombre_es": "Enfermedad Fúngica (Tizón Temprano)",
+      "agente": "Alternaria solani y complejos fúngicos foliares",
+      "severidad": "MEDIA-ALTA",
+      "color_hex": "#B45309",
+      "sintomas": "Lesiones necróticas marrones con anillos concéntricos característicos ('tiro al blanco') y halo clorótico.",
+      "recomendaciones": [
+        "Aplicar fungicidas preventivos de contacto o traslaminares (p. ej. mancozeb o azoxistrobina) rotando ingredientes activos.",
+        "Mantener adecuada fertilización potásica y nitrogenada equilibrada para reducir la susceptibilidad foliar.",
+        "Evitar el riego por aspersión al atardecer y eliminar rastrojos infectados después de la cosecha."
+      ]
+    },
+    "Healthy": {
+      "nombre_es": "Hoja Sana",
+      "agente": "Sin patógenos detectados",
+      "severidad": "NINGUNA",
+      "color_hex": "#15803D",
+      "sintomas": "Lámina foliar verde uniforme, turgente y sin manchas necróticas, clorosis ni perforaciones.",
+      "recomendaciones": [
+        "Continuar con el monitoreo preventivo semanal, especialmente tras lluvias intensas o descensos térmicos en el Altiplano.",
+        "Mantener el aporque adecuado, buen drenaje y fertilización balanceada del cultivo.",
+        "Registrar el lote como referencia sana para seguimiento fenológico."
+      ]
+    },
+    "Nematode": {
+      "nombre_es": "Daño por Nematodos",
+      "agente": "Globodera pallida / Globodera rostochiensis (nematodo del quiste)",
+      "severidad": "ALTA",
+      "color_hex": "#7C3AED",
+      "sintomas": "Amarillamiento generalizado, enrollamiento leve, necrosis marginal y enanismo por daño radicular.",
+      "recomendaciones": [
+        "Inspeccionar raíces buscando quistes esféricos diminutos y confirmar diagnóstico con muestreo de suelo.",
+        "Implementar rotación estricta de 4 a 5 años con cultivos no hospedantes (quinua, cañihua, haba o cebada).",
+        "Incorporar materia orgánica descompuesta y emplear variedades nativas o mejoradas tolerantes."
+      ]
+    },
+    "Pest": {
+      "nombre_es": "Daño por Plagas (Insectos)",
+      "agente": "Epitrix spp. (pulguilla), Premnotrypes spp. (gorgojo) / minadores",
+      "severidad": "MEDIA",
+      "color_hex": "#0284C7",
+      "sintomas": "Perforaciones circulares, galerías serpenteantes o mordeduras visibles en la lámina foliar.",
+      "recomendaciones": [
+        "Instalar trampas amarillas pegantes y trampas de luz/feromonas para monitoreo y captura masiva.",
+        "Realizar aporque alto y oportuno para proteger los tubérculos y cortar el ciclo de la plaga.",
+        "Priorizar control etológico y biológico; recurrir a insecticidas selectivos solo si se supera el umbral económico."
+      ]
+    },
+    "Phytopthora": {
+      "nombre_es": "Tizón Tardío / Rancha",
+      "agente": "Phytophthora infestans (oomiceto)",
+      "severidad": "CRÍTICA",
+      "color_hex": "#DC2626",
+      "sintomas": "Manchas irregulares verde-oscuras a negras de avance rápido con halo pálido y esporulación blanquecina en el envés.",
+      "recomendaciones": [
+        "ACTUACIÓN INMEDIATA: aplicar fungicida sistémico/específico contra oomicetos antes de que la humedad propague la epidemia.",
+        "Monitorear pronósticos de lluvia y alta humedad relativa (>80 %), condiciones críticas para la rancha en Puno.",
+        "Eliminar focos iniciales y emplear variedades resistentes recomendadas por el INIA en la siguiente campaña."
+      ]
+    },
+    "Virus": {
+      "nombre_es": "Virosis Foliar",
+      "agente": "PVY, PVX, PLRV (virus de la papa)",
+      "severidad": "ALTA",
+      "color_hex": "#DB2777",
+      "sintomas": "Mosaicos verde-amarillentos, moteado, deformación de foliolos o enrollamiento hacia arriba.",
+      "recomendaciones": [
+        "No existe cura química directa para virus: realizar depuración (roguing) temprana de plantas sintomáticas.",
+        "Controlar insectos vectores (pulgones/áfidos) mediante trampas y manejo integrado en bordes del cultivo.",
+        "Renovar periódicamente la semilla utilizando tubérculos-semilla certificados."
+      ]
+    }
+  }
+}

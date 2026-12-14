@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Modelos pesados y ejecutables binarios (superan el límite estándar de Git)
+*.pt
+*.pth
+*.onnx
+*.exe
+
+# Datasets crudos
+dataset/train/
+dataset/val/
+dataset/test/
+
+# Sistema operativo / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
